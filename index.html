@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><title>RPF Tuner</title>
+<meta name="claude:search" content="Công cụ chạy ngay trong trình duyệt để mở file mod .rpf của GTA V, tìm và chỉnh thông số đồ họa trong các file XML và DAT như timecycle, mây, visualsettings, sửa tay từng file rồi xuất lại file .rpf. Một trình làm mod đồ họa nhỏ cho iPhone.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#fff;--fg:#1a1a1a;--mut:#667085;--card:#f2f3f5;--ac:#2563eb;--bd:#d0d5dd;--a2:#f59e0b;--a3:#10b981;--hero1:#38bdf8;--hero2:#6366f1}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15171b;--fg:#eceef2;--mut:#9aa1ad;--card:#21242a;--ac:#6d9bff;--bd:#383c45}}
+:root[data-theme="dark"]{--bg:#15171b;--fg:#eceef2;--mut:#9aa1ad;--card:#21242a;--ac:#6d9bff;--bd:#383c45}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;padding:16px;background:var(--bg);color:var(--fg);font:16px/1.45 -apple-system,system-ui,"Segoe UI",sans-serif;max-width:640px}
+h1{font-size:22px;margin:0 0 4px}h3{font-size:16px;margin:22px 0 8px}
+.m{color:var(--mut);font-size:14px;margin:4px 0}
+input,select,textarea,button{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:10px;box-sizing:border-box}
+button{cursor:pointer}button.p{background:var(--ac);color:#fff;border-color:var(--ac);width:100%;padding:13px}
+button:disabled{opacity:.45}
+.row{display:flex;gap:8px;margin:8px 0}.row>input,.row>select{flex:1;min-width:0}
+textarea{width:100%;font:12px/1.4 ui-monospace,Menlo,monospace;margin:8px 0}
+select{width:100%}.r{background:var(--card);border-radius:10px;padding:8px 10px;margin:6px 0;font-size:13px;overflow-x:auto}
+.r b{display:block;word-break:break-all}.w{color:#d97706;font-size:14px}
+.hero{margin:-16px -16px 14px;padding:16px 16px 0;background:linear-gradient(160deg,var(--hero1),var(--hero2));color:#fff;border-radius:0 0 22px 22px;overflow:hidden}
+.hero h1{margin:0;font-size:26px}.hero p{margin:2px 0 0;font-size:14px;opacity:.92}.hero svg{display:block;width:100%;height:auto;margin-top:6px}.by{display:inline-block;margin-top:8px;padding:3px 14px;border-radius:99px;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.55);font-weight:700;letter-spacing:.5px}
+h3{display:flex;align-items:center;gap:8px}h3 i{font-style:normal;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;color:#fff;font-size:14px;background:var(--ac)}
+.s2 i{background:var(--a2)}.s3 i{background:var(--a3)}.s4 i{background:#ec4899}.s5 i{background:#8b5cf6}.sr{display:grid;grid-template-columns:1fr auto;gap:2px 8px;margin:8px 0}.sr label{font-size:14px}.sr b{font-size:13px;color:var(--ac)}.sr input{grid-column:1/3;padding:0}.ol{max-height:190px;overflow:auto;border:1px solid var(--bd);border-radius:10px}.ol button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--bd);border-radius:0;font-size:13px;word-break:break-all}.ge-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:6px;margin-top:6px}.ge-g input{padding:6px;font-size:13px}
+#bs,#ba{background:var(--ac);color:#fff;border-color:var(--ac)}#bt{background:var(--a2);color:#fff;border-color:var(--a2)}
+button.p{background:linear-gradient(90deg,var(--a3),var(--ac));border:0}
+.r{border-left:4px solid var(--ac)}.chip{padding:6px 12px;border-radius:99px;font-size:14px}.chip.on{background:var(--ac);color:#fff;border-color:var(--ac)}#gp{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}#gs{overflow-x:auto}#gs button{white-space:nowrap}#f{width:100%;border:2px dashed var(--ac);padding:16px;text-align:center}
+</style></head><body>
+<div class="hero"><h1>RPF Tuner</h1><p>Chỉnh sửa đồ họa game, xuất lại file mod.</p><span class="by">py dandan</span>
+<svg viewBox="0 0 400 120" aria-hidden="true"><g opacity=".5" fill="#fff"><rect x="20" y="18" width="4" height="4"/><rect x="214" y="12" width="3" height="3"/><rect x="386" y="104" width="4" height="4"/><rect x="40" y="106" width="3" height="3"/></g><rect x="40" y="46" width="150" height="54" rx="27" fill="#0f172a" opacity=".88"/><circle cx="58" cy="90" r="22" fill="#0f172a" opacity=".88"/><circle cx="172" cy="90" r="22" fill="#0f172a" opacity=".88"/><path d="M78 70h14M85 63v14" stroke="#7dd3fc" stroke-width="5" stroke-linecap="round"/><circle cx="108" cy="84" r="8" fill="#334155" stroke="#7dd3fc" stroke-width="2"/><circle cx="134" cy="84" r="8" fill="#334155" stroke="#7dd3fc" stroke-width="2"/><circle cx="152" cy="62" r="4.5" fill="#fbbf24"/><circle cx="164" cy="70" r="4.5" fill="#34d399"/><circle cx="152" cy="78" r="4.5" fill="#f87171"/><circle cx="140" cy="70" r="4.5" fill="#60a5fa"/><rect x="222" y="20" width="158" height="86" rx="14" fill="#fff" opacity=".2" stroke="#fff" stroke-opacity=".6"/><g stroke="#fff" stroke-opacity=".7" stroke-width="3" stroke-linecap="round"><path d="M240 46h122M240 66h122M240 86h122"/></g><circle cx="290" cy="46" r="7" fill="#fde68a"/><circle cx="326" cy="66" r="7" fill="#6ee7b7"/><circle cx="264" cy="86" r="7" fill="#fca5a5"/></svg></div>
+<input type="file" id="f">
+<div id="app" hidden>
+<p class="m" id="ttl"></p><p class="w" id="warn"></p>
+<h3><i>1</i>Chỉnh thông số ☁️</h3>
+<p class="m">Gợi ý: chọn nhóm, chạm vào một thông số để xem giải thích, rồi bấm Áp dụng.</p>
+<div class="row" id="gs"></div><div id="gp"></div><div id="hint" class="r" hidden></div>
+<div class="row"><input id="k" placeholder="tên thông số, vd sky_sun_miescatter" autocapitalize="off" autocorrect="off"><button id="bs">Tìm</button></div>
+<div id="res"></div>
+<div class="row" id="ops" hidden><select id="md"><option value="x">Nhân với</option><option value="s">Đặt bằng</option></select><input id="v" type="number" step="any" value="1"><button id="ba">Áp dụng</button></div>
+<h3 class="s4"><i>👁️</i>Mô phỏng trong game</h3>
+<select id="pw"></select><p class="m">Thanh trên: đổi giờ. Thanh dưới: nhìn lên trời. Kéo ngang trên cảnh để quay.</p><input id="pt" type="range" min="0" max="12" value="9" style="width:100%"><input id="pp" type="range" min="0" max="75" value="10" style="width:100%">
+<div class="row"><label class="m"><input type="checkbox" id="fxF" checked style="width:auto;padding:0"> ✨ Lóa & tia sáng</label><label class="m"><input type="checkbox" id="fxL" style="width:auto;padding:0"> ⚡ Sấm sét</label></div>
+<div style="position:relative"><canvas id="pv" width="960" height="442" style="display:block;width:100%;height:auto;border-radius:14px"></canvas><canvas id="fx" width="960" height="442" style="position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;border-radius:14px"></canvas></div>
+<p class="m" id="pi"></p>
+<h3 class="s5"><i>🎚️</i>Chỉnh chuyên sâu</h3>
+<p class="m">Kéo thanh trượt để sửa ngay giá trị tại mốc giờ đang chọn của thời tiết đang chọn. Cảnh 3D đổi theo ngay.</p>
+<label class="m"><input type="checkbox" id="pall" style="width:auto;padding:0"> Áp dụng cho cả ngày (mọi mốc giờ)</label>
+<div id="sl"></div>
+<p class="m">Bộ có sẵn (áp dụng cả ngày cho thời tiết đang chọn):</p>
+<div id="pre" class="row" style="flex-wrap:wrap"></div>
+<button id="brs">Khôi phục file gốc</button>
+<h3 class="s2"><i>2</i>Sửa tay từng file ✏️</h3>
+<p class="m">Chọn file, chạm một thông số trong danh sách để sửa từng mốc giờ bằng ô số. Gõ trong khung code thì tự lưu và cảnh 3D đổi ngay.</p>
+<select id="sel"></select>
+<div class="row"><input id="fo" placeholder="Lọc thông số, vd: sky_sun" autocapitalize="off" autocorrect="off"></div>
+<div id="ol" class="ol"></div>
+<div id="ge" class="r" hidden></div>
+<div class="row"><input id="fs" placeholder="Tìm trong file" autocapitalize="off" autocorrect="off"><button id="fp">◀</button><button id="fn">▶</button></div>
+<div class="row"><input id="fr" placeholder="Thay bằng" autocapitalize="off" autocorrect="off"><button id="f1">Thay</button><button id="fa">Thay hết</button></div>
+<textarea id="ta" rows="12" spellcheck="false" autocapitalize="off" autocorrect="off"></textarea>
+<div class="row" style="flex-wrap:wrap"><button id="uu" class="chip">↶ Hoàn tác</button><button id="ur" class="chip">↷ Làm lại</button><button id="vx" class="chip">✔ Kiểm tra XML</button><button id="vd" class="chip">≠ Xem thay đổi</button></div>
+<div id="ev" class="r" hidden></div>
+<button id="bt" hidden>Lưu file này</button>
+<h3 class="s3"><i>3</i>Xuất file 📦</h3>
+<button id="be" class="p">Xuất file .rpf</button><p class="m" id="msg"></p>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+//CORE
+let D,E,P,T,ED;
+const u32=o=>D.getUint32(o,true);
+function parse(buf){
+ D=new DataView(buf);
+ if(u32(0)!=0x52504637)throw'Đây không phải file RPF7';
+ const n=u32(4),enc=u32(12);
+ if(enc&&enc!=0x4E45504F)throw'File RPF này bị mã hoá, chưa hỗ trợ';
+ const u=new Uint8Array(buf),ns=16+n*16;
+ const nm=o=>{let e=ns+o,s='';while(u[e])s+=String.fromCharCode(u[e++]);return s};
+ E=[];
+ for(let i=0;i<n;i++){const b=16+i*16;
+  if(u32(b+4)==0x7FFFFF00)E.push({i,dir:1,n:nm(u32(b)),idx:u32(b+8),cnt:u32(b+12)});
+  else{const o=u[b+5]|u[b+6]<<8|u[b+7]<<16;
+   E.push({i,n:nm(D.getUint16(b,true)),size:u[b+2]|u[b+3]<<8|u[b+4]<<16,off:o&0x7FFFFF,res:!!(o&0x800000),us:u32(b+8)})}}
+ P={};T={};ED=new Set();
+ const w=(i,pre)=>{const e=E[i];if(e.dir){for(let j=e.idx;j<e.idx+e.cnt;j++)w(j,i?pre+e.n+'/':pre)}else P[pre+e.n]=e};
+ w(0,'');
+ for(const p in P){const e=P[p];
+  if(/\.(xml|dat|meta|txt|json|ini|cfg)$/i.test(p)&&!e.res&&!e.size)
+   T[p]=new TextDecoder().decode(u.subarray(e.off*512,e.off*512+e.us))}
+}
+function build(){
+ const src=new Uint8Array(D.buffer),n=E.length,hd=16+n*16+u32(8);
+ const fl=Object.entries(P).sort((a,b)=>a[1].off-b[1].off);
+ if(fl.some(([,e])=>e.res&&e.size==0xFFFFFF))throw'Có file resource lớn, chưa hỗ trợ xuất';
+ const head=src.slice(0,hd),dv=new DataView(head.buffer),first=fl[0][1].off*512;
+ const ch=[head,new Uint8Array(first-hd)];let pos=first;
+ for(const[p,e]of fl){
+  const ed=ED.has(p),h=16+e.i*16,o=pos/512;
+  const b=ed?new TextEncoder().encode(T[p]):src.subarray(e.off*512,e.off*512+(e.res||e.size?e.size:e.us));
+  head[h+5]=o&255;head[h+6]=o>>8&255;head[h+7]=(o>>16&127)|(e.res?128:0);
+  if(ed){head[h+2]=head[h+3]=head[h+4]=0;dv.setUint32(h+8,b.length,true)}
+  const pad=(512-b.length%512)%512;ch.push(b,new Uint8Array(pad));pos+=b.length+pad}
+ return new Blob(ch);
+}
+const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const NUM=/-?\d+\.?\d*(?:e[-+]?\d+)?/gi;
+const rxs=k=>[new RegExp('(<'+esc(k)+'>)([^<]*)(</'+esc(k)+'>)','g'),new RegExp('^('+esc(k)+')([ \\t]+)(-?[\\d.]+)(?=[ \\t\\r]*$)','gm')];
+function scan(k){const r=[];
+ for(const p in T){let c=0;const vals=[],[a,b]=rxs(k);
+  T[p].replace(a,(m,x,v)=>{c++;if(vals.length<13)vals.push(...(v.match(NUM)||[]));return m});
+  T[p].replace(b,(m,x,y,v)=>{c++;vals.push(v);return m});
+  if(c)r.push({p,c,vals:vals.slice(0,13)})}
+ return r}
+function apply(k,mode,v,only){let t=0;
+ for(const{p}of scan(k)){if(only&&p!=only)continue;const[a,b]=rxs(k),f=x=>String(+(mode=='x'?x*v:v).toFixed(6));
+  const s=T[p].replace(a,(m,x,val,z)=>x+val.replace(NUM,f)+z).replace(b,(m,x,y,val)=>x+y+f(+val));
+  if(s!=T[p]){T[p]=s;ED.add(p);t++}}
+ return t}
+//END
+const $=s=>document.querySelector(s);let base='mod';
+const h=(t,x,c)=>{const e=document.createElement(t);e.textContent=x;if(c)e.className=c;return e};
+function show(){const s=$('#res');s.textContent='';const k=$('#k').value.trim();if(!k)return;
+ const r=scan(k);$('#ops').hidden=!r.length;
+ if(!r.length)s.append(h('p','Không thấy thông số này trong file nào.','m'));
+ for(const x of r){const d=h('div','','r');d.append(h('b',x.p+' ('+x.c+' chỗ)'),h('span',x.vals.join('  ')));s.append(d)}}
+function files(){const s=$('#sel');s.textContent='';
+ for(const p in T){const o=h('option',p+(ED.has(p)?' ✎':''));o.value=p;s.append(o)}
+ $('#ta').value=s.value?T[s.value]:'';pv();sl();ol()}
+$('#f').onchange=async e=>{const f=e.target.files[0];if(!f)return;
+ try{parse(await f.arrayBuffer());T0=Object.assign({},T);base=f.name.replace(/\.rpf$/i,'');
+  $('#ttl').textContent=f.name+': '+Object.keys(P).length+' file, '+Object.keys(T).length+' file chỉnh được';
+  const big=Object.values(P).some(e=>e.res&&e.size==0xFFFFFF);
+  $('#warn').textContent=big?'File này có resource lớn nên chưa xuất được.':(Object.keys(T).length?'':'Không có file XML hoặc DAT để chỉnh.');
+  $('#be').disabled=big;$('#app').hidden=false;$('#res').textContent='';$('#ops').hidden=true;wl();files()}
+ catch(x){$('#app').hidden=true;alert(typeof x=='string'?x:'Không đọc được file')}};
+const wp=()=>Object.keys(T).filter(p=>/timecycle\/w_\w+\.xml$/i.test(p));
+function wl(){const s=$('#pw');s.textContent='';for(const p of wp()){const o=h('option',p.split('/').pop().replace(/\.xml$/i,'').toUpperCase());o.value=p;if(/w_clear\.xml$/i.test(p))o.selected=true;s.append(o)}}
+function nv(p,k,i,d){const t=T[p];if(!t)return d;const m=new RegExp('<'+esc(k)+'>([^<]*)</'+esc(k)+'>').exec(t);
+ if(m){const a=m[1].match(NUM);return a?+a[Math.min(i,a.length-1)]:d}
+ const l=t.split('\n').find(x=>x.startsWith(k)&&/\s/.test(x[k.length]||''));return l?+l.slice(k.length).trim().split(/\s+/)[0]:d}
+let TH=null,T0;
+function init3d(){
+ if(!window.THREE){$('#pi').textContent='Không tải được thư viện 3D (cần có mạng).';return false}
+ const c=$('#pv'),W=c.width,H=c.height,R=new THREE.WebGLRenderer({canvas:c,antialias:true});R.setSize(W,H,false);
+ const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(62,W/H,.1,1200);cam.rotation.order='YXZ';
+ let s=11;const r=()=>(s=s*16807%2147483647)/2147483647,cl=(v,a,b)=>Math.min(b,Math.max(a,v)),lp=(a,b,t)=>a+(b-a)*t;
+ const tex=f=>{const k=document.createElement('canvas');k.width=k.height=128;f(k.getContext('2d'));return new THREE.CanvasTexture(k)};
+ const blob=tex(x=>{const g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.5,'rgba(255,255,255,.55)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,128,128)});
+ const strk=tex(x=>{const g=x.createLinearGradient(0,0,0,128);g.addColorStop(0,'rgba(255,230,190,0)');g.addColorStop(.5,'rgba(255,230,190,.9)');g.addColorStop(1,'rgba(255,230,190,0)');x.fillStyle=g;x.fillRect(0,0,128,128)});
+ const M=(col,o)=>new THREE.MeshStandardMaterial(Object.assign({color:col,roughness:.9},o||{}));
+ const add=(g,m,x,y,z)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);sc.add(o);return o};
+ const sg=new THREE.SphereGeometry(600,24,16);sg.setAttribute('color',new THREE.BufferAttribute(new Float32Array(sg.attributes.position.count*3),3));
+ sc.add(new THREE.Mesh(sg,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.BackSide,fog:false,depthWrite:false})));
+ const road=add(new THREE.PlaneGeometry(12,600),M(0x3b3f46),0,0,-250);road.rotation.x=-Math.PI/2;const roadM=road.material;
+ for(const sx of[-1,1])add(new THREE.BoxGeometry(5,.2,600),M(0x9a9a96),sx*8.5,.1,-250);
+ for(let z=-4;z>-240;z-=9)add(new THREE.BoxGeometry(.25,.02,4),M(0xeeeeee),0,.02,z);
+ for(let n=0;n<26;n++){const sx=n%2?1:-1,h=10+r()*34,w=9+r()*8;add(new THREE.BoxGeometry(w,h,9),M([0xd8cfc0,0xe9e6df,0xc9bba6,0xbfc5c9][n%4]),sx*(17+w/2+r()*4),h/2,-10-n*9.5-r()*4)}
+ const leaf=M(0x2f6b34),lv=[];
+ for(let n=0;n<14;n++){const sx=n%2?1:-1,z=-8-n*14-r()*6,x=sx*(11+r()*2),hh=8+r()*4;add(new THREE.CylinderGeometry(.18,.28,hh,6),M(0x6b5238),x,hh/2,z).rotation.z=sx*.08;
+  for(let a=0;a<7;a++){const l=add(new THREE.SphereGeometry(1,6,4),leaf,x+Math.cos(a*.9)*1.5,hh+Math.sin(a)*.3,z+Math.sin(a*.9)*1.5);l.scale.set(2.2,.25,.7);l.rotation.y=-a*.9;lv.push(l)}}
+ const lampM=M(0xffffff,{emissive:0xffd9a0,emissiveIntensity:0});
+ for(let n=0;n<8;n++){const sx=n%2?1:-1,z=-6-n*22;add(new THREE.CylinderGeometry(.08,.1,7,6),M(0x555a60),sx*6.4,3.5,z);add(new THREE.SphereGeometry(.35,8,6),lampM,sx*6.4,7.1,z)}
+ const car=new THREE.Group();car.position.set(0,0,-6.5);sc.add(car);
+ const cm=M(0x1e3a9a,{roughness:.35,metalness:.5}),tl=M(0x330000,{emissive:0xff2a10,emissiveIntensity:1});
+ const pt=(g,m,x,y,z)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);car.add(o);return o};
+ pt(new THREE.BoxGeometry(2,.7,4.6),cm,0,.65,0);pt(new THREE.BoxGeometry(1.7,.6,2.3),M(0x14224f,{roughness:.2,metalness:.6}),0,1.2,.2);
+ pt(new THREE.BoxGeometry(.7,.14,.05),tl,-.6,.85,2.31);pt(new THREE.BoxGeometry(.7,.14,.05),tl,.6,.85,2.31);
+ for(const[x,z]of[[-1,-1.4],[1,-1.4],[-1,1.4],[1,1.4]])pt(new THREE.CylinderGeometry(.35,.35,.3,12),M(0x111111),x,.35,z).rotation.z=Math.PI/2;
+ const SP=(m,pa)=>{const o=new THREE.Sprite(m);(pa||sc).add(o);return o},SM=o=>new THREE.SpriteMaterial(Object.assign({map:blob,transparent:true,depthWrite:false,fog:false},o||{}));
+ const sunM=SM({blending:THREE.AdditiveBlending}),sun=SP(sunM),flM=SM({opacity:.8}),bgM=SM({opacity:.88}),fl=[],bg=[];
+ const dir=(az,e,d)=>[Math.sin(az)*Math.cos(e)*d,Math.sin(e)*d,-Math.cos(az)*Math.cos(e)*d];
+ const cg=new THREE.Group();sc.add(cg);
+ const stp=new Float32Array(900);for(let n=0;n<300;n++)stp.set(dir(r()*6.28,.05+r()*1.4,580),n*3);
+ const stg=new THREE.BufferGeometry();stg.setAttribute('position',new THREE.BufferAttribute(stp,3));
+ const stM=new THREE.PointsMaterial({color:0xffffff,size:2.2,sizeAttenuation:false,transparent:true,fog:false,depthWrite:false,opacity:0});sc.add(new THREE.Points(stg,stM));
+ const moonM=SM({color:0xdfe8ff,opacity:0}),moon=SP(moonM);moon.scale.set(46,46,1);
+ const tgM=SM({color:0xff3320,blending:THREE.AdditiveBlending,opacity:.3});for(const x of[-.6,.6]){const o=SP(tgM,car);o.position.set(x,.85,2.45);o.scale.set(2.2,1.2,1)}
+ for(let n=0;n<300;n++){const o=SP(flM,cg);o.position.set(...dir(r()*6.28,.12+r()*1.15,520));o.scale.set(14+r()*22,8+r()*10,1);fl.push(o)}
+ for(let n=0;n<16;n++){const o=SP(bgM,cg);o.position.set(...dir(r()*6.28,.15+r()*.7,500));o.scale.set(130+r()*90,50+r()*30,1);bg.push(o)}
+ const RN=1400,rp=new Float32Array(RN*6);for(let n=0;n<RN;n++){const x=(r()-.5)*40,y=r()*30,z=-r()*60;rp.set([x,y,z,x-.15,y-.9,z],n*6)}
+ const rg=new THREE.BufferGeometry();rg.setAttribute('position',new THREE.BufferAttribute(rp,3));
+ const rainM=new THREE.LineBasicMaterial({color:0xc8d8ee,transparent:true,opacity:.5,fog:false}),rain=new THREE.LineSegments(rg,rainM);rain.frustumCulled=false;sc.add(rain);
+ const rr=[];for(let n=0;n<40;n++){const o=add(new THREE.RingGeometry(.1,.14,20),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,depthWrite:false,side:THREE.DoubleSide}),(r()-.5)*10,.03,-3-r()*30);o.rotation.x=-Math.PI/2;o.userData.p=r();rr.push(o)}
+ const rf=add(new THREE.PlaneGeometry(4,240),new THREE.MeshBasicMaterial({map:strk,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,fog:false,opacity:0}),0,.04,-130);rf.rotation.x=-Math.PI/2;
+ const hemi=new THREE.HemisphereLight(0xbcd4ff,0x40382e,.6),sl=new THREE.DirectionalLight(0xffffff,1);sc.add(hemi,sl);sc.fog=new THREE.Fog(0xaaccee,20,380);
+ const col=new THREE.Color(),topC=new THREE.Color(),hzC=new THREE.Color();let S={wet:false,nr:0,ro:.5,fl:0,nx:0,hb:.6,ray:0,mie:3,el:1,t:1};
+ function ap(p){const el=Math.max(-.3,1-Math.abs(p.i-6)/4),t=cl((el+.2)/.8,0,1),warm=el>=0?Math.max(0,1-el*2.5):0,hz=cl(p.mie/4,0,1);
+  topC.setRGB(lp(.02,.2,t),lp(.04,.42,t),lp(.1,.85,t));
+  hzC.setRGB(lp(.05,.72,t)+.35*warm*hz,lp(.07,.83,t)+.12*warm*hz,lp(.12,.95,t)-.1*warm*hz);hzC.lerp(col.setRGB(1,.95,.88),cl(p.mie*.05,0,.5)*t);
+  if(p.wet){topC.lerp(col.setRGB(.42,.46,.52),.7);hzC.lerp(col.setRGB(.55,.58,.62),.7)}
+  const ps=sg.attributes.position,cc=sg.attributes.color;for(let n=0;n<ps.count;n++){col.copy(hzC).lerp(topC,Math.pow(cl(ps.getY(n)/600,0,1),.55));cc.setXYZ(n,col.r,col.g,col.b)}cc.needsUpdate=true;
+  sc.fog.color.copy(hzC);sc.fog.far=(p.wet?140:380)/(1+p.mie*.04);
+  const e=cl(el,-.3,1)*1.22,az=(cl((p.i-2)/8,0,1)-.5)*2.1,d=dir(az,e,1);
+  sun.position.set(d[0]*540,d[1]*540,d[2]*540);sun.scale.set(120*(1+p.mie*.3),120*(1+p.mie*.3),1);sunM.opacity=cl(.1+p.mie*.09,0,.95)*(e>-.1?1:0)*(p.wet?.35:1);sunM.color.setRGB(1,1-.35*warm,1-.6*warm);
+  sl.position.set(d[0]*100,d[1]*100,d[2]*100);sl.intensity=Math.max(0,el)*1.3*(p.wet?.3:1);sl.color.setRGB(1,1-.3*warm,1-.55*warm);hemi.intensity=(.2+.5*t)*(p.wet?.8:1);
+  const b=.25+.75*t,g2=p.wet?.62:1;flM.color.setRGB(b*g2,b*g2*(1-.25*warm),b*g2*(1-.45*warm));bgM.color.copy(flM.color);
+  const nf=Math.min(300,p.sm*70|0),nb=p.wet?16:(p.sm>0?6:3);fl.forEach((o,n)=>o.visible=n<nf);bg.forEach((o,n)=>o.visible=n<nb);
+  roadM.color.setHex(p.wet?0x15181d:0x3b3f46);roadM.roughness=p.wet?.2:.9;roadM.metalness=p.wet?.3:0;
+  lampM.emissiveIntensity=2*(1-t);tl.emissiveIntensity=.6+2.2*(1-t);
+  rain.visible=p.wet;Object.assign(S,{wet:p.wet,nr:p.wet?Math.min(40,8+p.dr*22|0):0,ro:Math.min(.8,p.rs*.55),hb:hemi.intensity,ray:p.ray,mie:p.mie,el,t});
+  stM.opacity=cl(1-t*1.3,0,1);moonM.opacity=cl(1-t*1.3,0,1)*.9;moon.position.set(-d[0]*540,Math.max(90,-d[1]*540),-d[2]*540);tgM.opacity=cl(.25+(1-t)*.9,0,1);
+  c.style.filter=p.wet?'saturate(.75) contrast(1.08)':'saturate(1.2) contrast(1.06)';
+  rf.material.opacity=p.wet?Math.min(.8,.1+p.mie*.07)*Math.max(0,el+.1):0;rf.position.x=cl(d[0]*40,-10,10)}
+ let yaw=0,dx=null,t0=0;c.style.touchAction='pan-y';
+ c.onpointerdown=e=>{dx=e.clientX;c.setPointerCapture(e.pointerId)};c.onpointermove=e=>{if(dx!=null){yaw=cl(yaw-(e.clientX-dx)*.006,-1.6,1.6);dx=e.clientX}};c.onpointerup=c.onpointercancel=()=>dx=null;
+ const fc=$('#fx'),fg=fc.getContext('2d'),v3=new THREE.Vector3();
+ function fx(){fg.clearRect(0,0,W,H);
+  if($('#fxF').checked&&S.el>-.05){v3.copy(sun.position).project(cam);
+   if(v3.z<1){const x=(v3.x+1)/2*W,y=(1-v3.y)/2*H,on=Math.max(0,1-Math.hypot(v3.x,v3.y)/1.9),k=cl(S.mie/6,0,1)*(S.wet?.3:1)*S.t;
+    fg.globalCompositeOperation='lighter';
+    if(S.ray>0){for(let a=0;a<14;a++){const ang=a/14*6.28+.3,len=W*(.5+.4*((a*37)%7)/7),g=fg.createLinearGradient(x,y,x+Math.cos(ang)*len,y+Math.sin(ang)*len);
+     g.addColorStop(0,`rgba(255,235,190,${.16*cl(S.ray/2,0,1.5)*on})`);g.addColorStop(1,'rgba(255,235,190,0)');fg.fillStyle=g;fg.beginPath();fg.moveTo(x,y);fg.arc(x,y,len,ang,ang+.07);fg.fill()}}
+    const g=fg.createRadialGradient(x,y,0,x,y,W*.35);g.addColorStop(0,`rgba(255,240,210,${.5*k*on})`);g.addColorStop(1,'rgba(255,200,140,0)');fg.fillStyle=g;fg.fillRect(0,0,W,H);
+    [[.4,40,'255,180,120'],[.8,22,'140,200,255'],[1.3,60,'255,230,160'],[1.7,30,'180,255,200']].forEach(([f,rd,cc])=>{const px=x+(W/2-x)*f,py=y+(H/2-y)*f,gr=fg.createRadialGradient(px,py,rd*.6,px,py,rd);
+     gr.addColorStop(0,`rgba(${cc},0)`);gr.addColorStop(.8,`rgba(${cc},${.22*k*on})`);gr.addColorStop(1,`rgba(${cc},0)`);fg.fillStyle=gr;fg.beginPath();fg.arc(px,py,rd,0,7);fg.fill()})}}
+  fg.globalCompositeOperation='source-over';
+  const vg=fg.createRadialGradient(W/2,H/2,H*.35,W/2,H/2,H*.95);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.45)');fg.fillStyle=vg;fg.fillRect(0,0,W,H);
+  if(S.fl>0){fg.fillStyle=`rgba(220,230,255,${.55*S.fl})`;fg.fillRect(0,0,W,H)}}
+ function fr(ts){const dt=Math.min(.05,(ts-t0)/1000||0);t0=ts;cam.position.set(0,2.3,0);cam.rotation.set((+$('#pp').value||0)*Math.PI/180,yaw,0);
+  if(S.wet){const a=rg.attributes.position.array;for(let n=0;n<RN;n++){let y=a[n*6+1]-dt*22;if(y<0)y+=30;a[n*6+1]=y;a[n*6+4]=y-.9}rg.attributes.position.needsUpdate=true}
+  rr.forEach((o,n)=>{if(n<S.nr){o.visible=true;const q=(o.userData.p+ts/1400)%1;o.scale.setScalar(1+q*5);o.material.opacity=(1-q)*S.ro}else o.visible=false});
+  if($('#fxL').checked&&S.wet){if(ts>S.nx){S.fl=1;S.nx=ts+2500+r()*6000}}else S.fl=0;S.fl=Math.max(0,S.fl-dt*3.5);hemi.intensity=S.hb+S.fl*2.2;
+  lv.forEach((l,n)=>{l.rotation.z=Math.sin(ts/600+n*.7)*.12});cg.rotation.y+=dt*.012;
+  R.render(sc,cam);fx();requestAnimationFrame(fr)}
+ requestAnimationFrame(fr);return{ap}}
+function pv(){if(TH===null)TH=init3d();if(!TH)return;
+ const w=$('#pw').value,i=+$('#pt').value,vs=Object.keys(T).find(p=>/visualsettings\.dat$/i.test(p)),
+ mie=nv(w,'sky_sun_miescatter',i,3),sm=nv(w,'sky_small_cloud_density_mult',i,0),ray=nv(w,'light_ray_mult',i,0),
+ dr=nv(vs,'puddles.ripples.dropfactor',0,.8),rs=nv(vs,'puddles.ripples.ripplestrength',0,.7),wet=/rain|thunder/i.test(w||'');
+ TH.ap({i,mie,sm,ray,dr,rs,wet});
+ $('#pi').textContent='Cảnh 3D mô phỏng: kéo ngang trên cảnh để quay, thanh Nhìn lên để ngắm trời. Mốc '+i+'/12: mie '+mie.toFixed(2)+', mây nhỏ '+sm.toFixed(2)+(wet?', gợn '+dr.toFixed(2)+'/'+rs.toFixed(2):'')}
+$('#pw').onchange=$('#pt').oninput=()=>{pv();sl()};
+const PL=[['sky_sun_miescatter','Quầng sáng mặt trời',0,12,.1,'w'],['sky_sun_scatter_inten','Tán xạ ánh sáng',0,5000,50,'w'],['sky_sun_influence_radius','Bán kính ảnh hưởng',0,1500,10,'w'],['sky_sun_miephase','Hình dạng quầng',0,1,.01,'w'],['light_ray_mult','Tia nắng',0,5,.1,'w'],['sky_small_cloud_density_mult','Mây nhỏ',0,5,.05,'w'],['sky_cloud_gen_threshold','Độ phủ mây (nhỏ = nhiều)',0,1,.01,'w'],['puddles.ripples.dropfactor','Số gợn nước',0,2,.05,'v'],['puddles.ripples.ripplestrength','Độ rõ gợn nước',0,2,.05,'v']];
+const SRC=f=>f=='v'?Object.keys(T).find(p=>/visualsettings\.dat$/i.test(p)):$('#pw').value;
+function setv(p,k,i,v,all){const t=T[p],m=new RegExp('(<'+esc(k)+'>)([^<]*)(</'+esc(k)+'>)').exec(t);let s;
+ if(m){const o=m[2].match(NUM)||[],j=Math.min(i,o.length-1),oi=+o[j],ra=oi?v/oi:null;let n=-1;
+  const nw=m[2].replace(NUM,x=>{n++;return String(+(all?(ra==null?v:x*ra):(n==j?v:+x)).toFixed(6))});
+  s=t.slice(0,m.index)+m[1]+nw+m[3]+t.slice(m.index+m[0].length)}
+ else s=t.replace(new RegExp('^('+esc(k)+'[ \\t]+)(-?[\\d.]+)','m'),(q,x)=>x+v);
+ if(s!==t){T[p]=s;ED.add(p)}}
+function sl(){const b=$('#sl');b.textContent='';
+ for(const[k,l,lo,hi,st,f]of PL){const p=SRC(f);if(!p||T[p]==null||nv(p,k,0,null)===null)continue;
+  const row=h('div','','sr'),vv=h('b',''),rg=document.createElement('input');rg.type='range';rg.min=lo;rg.max=hi;rg.step=st;
+  const cur=+nv(p,k,+$('#pt').value,0);rg.value=cur;vv.textContent=cur.toFixed(2);
+  rg.oninput=()=>{setv(p,k,+$('#pt').value,+rg.value,$('#pall').checked);vv.textContent=(+rg.value).toFixed(2);pv()};
+  row.append(h('label',l),vv,rg);b.append(row)}}
+const PR=[['🌇 Giảm chói',[['sky_sun_miescatter','x',.6,'w'],['sky_sun_scatter_inten','x',.8,'w'],['light_ray_mult','x',.5,'w']]],['🌅 Hoàng hôn rực',[['sky_sun_miescatter','x',1.3,'w'],['light_ray_mult','x',1.3,'w']]],['🌤️ Trời trong',[['sky_small_cloud_density_mult','s',.3,'w'],['sky_sun_miescatter','x',.8,'w']]],['🌧️ Mưa điện ảnh',[['puddles.ripples.dropfactor','x',1.3,'v'],['puddles.ripples.ripplestrength','x',1.2,'v']]]];
+function pr(){const b=$('#pre');b.textContent='';for(const[n,ops]of PR){const c=h('button',n,'chip');c.onclick=()=>{let t=0;for(const[k,m,v,f]of ops)t+=apply(k,m,v,SRC(f));$('#msg').textContent='Đã áp dụng "'+n+'" ('+t+' file)';files()};b.append(c)}}
+pr();$('#brs').onclick=()=>{T=Object.assign({},T0);ED=new Set();files();$('#msg').textContent='Đã khôi phục file gốc'};
+
+const GS={'☀️ Trời & nắng':[
+['sky_sun_miescatter','Độ lóa quầng sáng quanh mặt trời, mạnh nhất lúc nắng thấp (mod đang khoảng 6,6, ban ngày khoảng 2,8). Trời chói thì giảm.','x',.6],
+['sky_sun_scatter_inten','Cường độ ánh sáng tán xạ trong không khí (mod đang 1700 đến 2200). Giảm thì trời bớt sáng trắng.','x',.8],
+['sky_sun_influence_radius','Vùng trời chịu ảnh hưởng của mặt trời (mod đang 500). Giảm thì quầng gọn lại.','x',.8],
+['sky_sun_miephase','Hình dạng quầng sáng quanh mặt trời (mod đang khoảng 0,36). Chỉnh nhẹ rồi xem thử, không nên đổi quá 20%.','x',.9],
+['light_ray_mult','Độ mạnh tia nắng xuyên qua cây (mod đang 1,4 lúc nắng thấp). Đặt 0 để tắt.','x',.5]],
+'☁️ Mây':[
+['sky_small_cloud_density_mult','Số đốm mây nhỏ li ti (mod đang khoảng 1,8 đến 2,5, riêng EXTRASUNNY là 0). Đặt 0 để bỏ hết.','s',0],
+['sky_cloud_gen_threshold','Độ phủ lớp mây tự sinh: số nhỏ thì nhiều mây hơn (mod đặt 0,70 ở trời quang, 0,30 ở u ám).','x',1.1]],
+'🌧️ Mưa':[
+['puddles.ripples.dropfactor','Số gợn nước trên mặt đường khi mưa (nằm trong visualsettings.dat). Tăng để mưa dày hơn.','x',1.2],
+['puddles.ripples.ripplestrength','Độ rõ của gợn nước (nằm trong visualsettings.dat). Tăng để gợn nổi hơn.','x',1.15]]};
+let gk=Object.keys(GS)[0];
+function gr(){const a=$('#gs'),b=$('#gp');a.textContent='';b.textContent='';
+ for(const g in GS){const c=h('button',g,'chip'+(g==gk?' on':''));c.onclick=()=>{gk=g;gr()};a.append(c)}
+ for(const[k,t,m,v]of GS[gk]){const c=h('button',k,'chip');c.onclick=()=>{$('#k').value=k;$('#md').value=m;$('#v').value=v;const e=$('#hint');e.hidden=false;e.textContent=t+' Gợi ý: '+(m=='x'?'nhân với ':'đặt bằng ')+v+'.';show()};b.append(c)}}
+gr();
+$('#bs').onclick=show;$('#k').onkeydown=e=>{if(e.key=='Enter')show()};
+$('#ba').onclick=()=>{const v=parseFloat($('#v').value);if(isNaN(v))return;
+ const n=apply($('#k').value.trim(),$('#md').value,v);$('#msg').textContent='Đã sửa '+n+' file.';show();files()};
+$('#sel').onchange=()=>{$('#ta').value=T[$('#sel').value];$('#ge').hidden=true;ol()};
+const HS={};let tm;
+const hs=p=>HS[p]||(HS[p]={a:[T0&&T0[p]!=null?T0[p]:T[p]],i:0});
+function hist(p){const k=hs(p);if(k.a[k.i]===T[p])return;k.a.length=k.i+1;k.a.push(T[p]);if(k.a.length>100)k.a.shift();k.i=k.a.length-1}
+function commit(){const p=$('#sel').value,v=$('#ta').value;if(!p||T[p]===v)return;T[p]=v;ED.add(p);hist(p);pv();ol()}
+function occ(p,nm,oc){const rx=new RegExp('<'+esc(nm)+'>([-0-9.eE+ \\t\\r\\n]+)</'+esc(nm)+'>','g');let m,k=-1;
+ while(m=rx.exec(T[p]))if(++k==oc)return{i:m.index,l:m[0].length,v:m[1],s:m.index+nm.length+2};return null}
+function setOcc(p,nm,oc,j,val){const m=occ(p,nm,oc);if(!m)return;let n=-1;const w=m.v.replace(NUM,x=>++n==j?String(val):x);
+ T[p]=T[p].slice(0,m.s)+w+T[p].slice(m.s+m.v.length);ED.add(p);hist(p);if(document.activeElement!==$('#ta'))$('#ta').value=T[p];pv()}
+function goto(i){const ta=$('#ta');ta.scrollTop=Math.max(0,(ta.value.slice(0,i).split('\n').length-3)*16.8)}
+function ge(p,nm,oc){const g=$('#ge'),m=occ(p,nm,oc);g.textContent='';if(!m){g.hidden=true;return}g.hidden=false;
+ const vals=m.v.match(NUM)||[];g.append(h('b',nm+(oc?' #'+(oc+1):'')+' ('+vals.length+' giá trị, mỗi ô là một mốc)'));
+ const gr=h('div','','ge-g');vals.forEach((x,j)=>{const e=document.createElement('input');e.type='number';e.step='any';e.value=x;e.oninput=()=>{if(e.value!=='')setOcc(p,nm,oc,j,+e.value)};gr.append(e)});
+ g.append(gr);$('#ta').value=T[p];goto(m.i)}
+function ol(){const p=$('#sel').value,b=$('#ol'),q=($('#fo').value||'').toLowerCase(),st=b.scrollTop;b.textContent='';if(!p||T[p]==null)return;
+ const rx=/<([A-Za-z0-9_]+)>([-0-9.eE+ \t\r\n]+)<\/\1>/g,cnt={};let m,n=0;
+ while((m=rx.exec(T[p]))&&n<400){const nm=m[1],oc=cnt[nm]=(cnt[nm]==null?0:cnt[nm]+1);if(q&&!nm.toLowerCase().includes(q))continue;n++;
+  const vs=m[2].match(NUM)||[],bt=h('button',nm+(oc?' #'+(oc+1):'')+'   '+vs.slice(0,4).join(' ')+(vs.length>4?' …':''));bt.onclick=()=>ge(p,nm,oc);b.append(bt)}
+ if(!n)b.append(h('p','Không có thông số dạng thẻ số trong file này. Dùng ô sửa bên dưới.','m'));b.scrollTop=st}
+function fnd(d){const ta=$('#ta'),q=$('#fs').value,t=ta.value,e=$('#ev');if(!q)return;e.hidden=false;e.style.whiteSpace='normal';
+ let i=d>0?t.indexOf(q,ta.selectionEnd):t.lastIndexOf(q,Math.max(0,ta.selectionStart-1));if(i<0)i=d>0?t.indexOf(q):t.lastIndexOf(q);
+ e.textContent=i<0?'Không tìm thấy':(t.split(q).length-1)+' kết quả';if(i<0)return;ta.focus();ta.setSelectionRange(i,i+q.length);goto(i)}
+function und(d){const p=$('#sel').value,k=hs(p);if(k.a[k.i]!==T[p]){k.a.length=k.i+1;k.a.push(T[p]);k.i++}
+ const j=k.i+d;if(j<0||j>=k.a.length)return;k.i=j;T[p]=k.a[j];ED.add(p);$('#ta').value=T[p];pv();ol()}
+$('#ta').oninput=()=>{clearTimeout(tm);tm=setTimeout(commit,300)};
+$('#fo').oninput=ol;$('#fs').onkeydown=e=>{if(e.key=='Enter')fnd(1)};$('#fn').onclick=()=>fnd(1);$('#fp').onclick=()=>fnd(-1);
+$('#f1').onclick=()=>{const ta=$('#ta'),q=$('#fs').value;if(q&&ta.value.slice(ta.selectionStart,ta.selectionEnd)==q){ta.setRangeText($('#fr').value,ta.selectionStart,ta.selectionEnd,'end');commit()}fnd(1)};
+$('#fa').onclick=()=>{const q=$('#fs').value;if(!q)return;const n=$('#ta').value.split(q).length-1;$('#ta').value=$('#ta').value.split(q).join($('#fr').value);commit();$('#ev').hidden=false;$('#ev').textContent='Đã thay '+n+' chỗ'};
+$('#uu').onclick=()=>und(-1);$('#ur').onclick=()=>und(1);
+$('#vx').onclick=()=>{const p=$('#sel').value,e=$('#ev');e.hidden=false;e.style.whiteSpace='normal';
+ if(!/\.(xml|meta)$/i.test(p)){e.textContent='File này không phải XML nên không kiểm tra được.';return}
+ const d=new DOMParser().parseFromString($('#ta').value,'text/xml'),er=d.getElementsByTagName('parsererror')[0];
+ e.textContent=er?'Lỗi XML: '+er.textContent.replace(/\s+/g,' ').slice(0,220):'XML hợp lệ ✔'};
+$('#vd').onclick=()=>{const p=$('#sel').value,e=$('#ev');e.hidden=false;e.style.whiteSpace='pre-wrap';const a=((T0&&T0[p])||'').split('\n'),b=(T[p]||'').split('\n'),o=[];
+ for(let i=0;i<Math.max(a.length,b.length)&&o.length<40;i++)if(a[i]!==b[i])o.push('Dòng '+(i+1)+'\n− '+(a[i]||'').trim().slice(0,110)+'\n+ '+(b[i]||'').trim().slice(0,110));
+ e.textContent=o.length?o.join('\n\n'):'Chưa có thay đổi so với file gốc.'};
+$('#bt').onclick=()=>{const p=$('#sel').value;if(p&&T[p]!=$('#ta').value){T[p]=$('#ta').value;ED.add(p);files();$('#sel').value=p;$('#msg').textContent='Đã lưu '+p}};
+$('#be').onclick=async()=>{const m=$('#msg');
+ try{const bl=build(),nm=base+'_edit.rpf',wk=window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.save;
+  if(wk){const u=new Uint8Array(await bl.arrayBuffer());let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));wk.postMessage({name:nm,b64:btoa(s)});m.textContent='Chọn Lưu vào Tệp trong bảng vừa hiện.'}
+  else{const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=nm;a.click();m.textContent='Đã tạo '+nm}}
+ catch(x){m.textContent=typeof x=='string'?x:'Không xuất được file.'}};
+</script></body></html>
